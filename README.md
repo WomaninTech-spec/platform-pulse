@@ -67,6 +67,14 @@ Les signaux d'entrée viendraient des journaux du répartiteur de charge (latenc
 
 Lectures publiques qui ont inspiré ces choix : le livre *Site Reliability Engineering* de Google (les quatre signaux dorés, la gestion des alertes), *The Site Reliability Workbook* (alerter sur les symptômes, éviter la fatigue d'alerte).
 
+## Sécurité
+
+**[Rapport d'audit de sécurité (PDF)](docs/securite/audit-securite-2026-12.pdf)**, décembre 2026 : audit en boîte blanche de ce projet et de son projet jumeau, de la cartographie de la surface d'attaque jusqu'au contre-test des corrections.
+
+- 0 vulnérabilité critique ou haute, 0 injection XSS aboutie sur 13 tentatives.
+- 10 constats (1 moyen, 5 faibles, 4 informatifs), dont 6 corrigés ou atténués : revalidation du stockage navigateur, CSP, actions GitHub épinglées par empreinte, permissions CI au plus juste, branche principale protégée.
+- Une section décrit la démarche pour une version avec serveur, cloud et Kubernetes.
+
 ## Licence
 
 © 2026 Barbara Teslar, seule propriétaire de ce projet.
