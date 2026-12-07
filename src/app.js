@@ -60,7 +60,12 @@
     { channel: "#astreinte-plateforme", types: ["degraded"], platforms: ["eu-west", "us-east", "ap-southeast"] },
     { channel: "#equipe-recette", types: ["degraded", "watch"], platforms: ["recette", "preprod", "demo"] }
   ];
-  let subs = store.get("pulse-subs-v1", null) || DEFAULT_SUBS;
+  // Le stockage du navigateur est partagé par tous les sites de la même origine : on revalide ce qu'on relit.
+  const validSub = s => s && typeof s.channel === "string" && /^#[a-z0-9][a-z0-9._-]{1,40}$/.test(s.channel)
+    && Array.isArray(s.types) && s.types.length > 0 && s.types.every(t => t === "degraded" || t === "watch")
+    && Array.isArray(s.platforms) && s.platforms.length > 0 && s.platforms.every(id => E.PLATFORMS.some(p => p.id === id));
+  const savedSubs = store.get("pulse-subs-v1", null);
+  let subs = Array.isArray(savedSubs) ? savedSubs.filter(validSub) : DEFAULT_SUBS;
   let tab = "overview", detailPid = E.PLATFORMS[0].id, editing = null;
   const expanded = new Set();
   let playing = true, fast = false, timer = null;
@@ -505,7 +510,7 @@
   $("pauseBtn").addEventListener("click", () => { playing = !playing; schedule(); });
   $("fastBtn").addEventListener("click", () => { fast = !fast; if (fast) playing = true; schedule(); });
   const savedTheme = store.get("pulse-theme", null);
-  if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
   $("themeBtn").addEventListener("click", () => {
     const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "light" : "dark";
