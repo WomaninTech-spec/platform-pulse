@@ -1,5 +1,9 @@
 # Pulse
 
+**Démo en ligne : https://womanintech-spec.github.io/platform-pulse/**
+
+![Tests](https://github.com/WomaninTech-spec/platform-pulse/actions/workflows/pages.yml/badge.svg)
+
 **La météo des plateformes, comparée à l'habituel.** Un tableau de bord qui ne se contente pas d'afficher « 182 ms » : il compare chaque mesure à ce qui est normal à la même heure, donne un état clair (opérationnel, à surveiller, dégradé, critique) et explique en une phrase pourquoi.
 
 Démonstration autonome en HTML et JavaScript, sans dépendance ni serveur. Toutes les données sont simulées : six plateformes fictives, neuf services, des incidents qu'on peut déclencher soi-même.
